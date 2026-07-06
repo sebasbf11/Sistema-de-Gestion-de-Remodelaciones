@@ -1,0 +1,429 @@
+:root {
+    --nb-maroon-dark: #2b1414;
+    --nb-maroon: #4a1f1f;
+    --nb-gold: #f2a900;
+    --nb-gold-soft: #f0b95c;
+    --nb-cream: #f5efe6;
+    --font-display: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    margin: 0;
+}
+
+/* NAVBAR */
+.nb-navbar {
+    background: rgba(20, 10, 10, 0.55);
+    backdrop-filter: blur(6px);
+    padding: 0.9rem 0;
+    transition: background 0.3s ease;
+}
+
+.nb-brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: var(--nb-cream) !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nb-brand i {
+    color: var(--nb-gold);
+    font-size: 1.5rem;
+}
+
+.nb-link {
+    color: var(--nb-cream) !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    opacity: 0.9;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.nb-link:hover {
+    opacity: 1;
+    color: var(--nb-gold) !important;
+}
+
+.nb-btn-login {
+    background: var(--nb-gold);
+    color: #2b1414;
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 0.5rem 1.3rem;
+    font-size: 0.95rem;
+    border: none;
+}
+
+.nb-btn-login:hover {
+    background: var(--nb-gold-soft);
+    color: #2b1414;
+}
+
+/* HERO */
+.nb-hero {
+    position: relative;
+    min-height: 100vh;
+    background-image:
+        linear-gradient(100deg, rgba(30, 12, 12, 0.88) 0%, rgba(30, 12, 12, 0.55) 45%, rgba(30, 12, 12, 0.15) 75%),
+        url('/img/hero-interior.jpg');
+    background-size: cover;
+    background-position: center;
+    color: var(--nb-cream);
+}
+
+
+.nb-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 40%, rgba(74, 31, 31, 0.35), transparent 60%);
+    pointer-events: none;
+}
+
+.nb-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+}
+
+.nb-title-accent {
+    color: var(--nb-gold);
+}
+
+.nb-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: rgba(245, 239, 230, 0.85);
+    max-width: 480px;
+    line-height: 1.5;
+}
+
+.nb-btn-primary {
+    background: var(--nb-gold);
+    color: #2b1414;
+    font-weight: 600;
+    padding: 0.85rem 1.75rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    border: none;
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.nb-btn-primary:hover {
+    background: var(--nb-gold-soft);
+    color: #2b1414;
+    transform: translateY(-2px);
+}
+
+.nb-btn-outline {
+    background: rgba(20, 10, 10, 0.55);
+    color: var(--nb-cream);
+    font-weight: 600;
+    padding: 0.85rem 1.75rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    border: 1px solid rgba(245, 239, 230, 0.4);
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.nb-btn-outline:hover {
+    background: rgba(245, 239, 230, 0.12);
+    color: var(--nb-cream);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 991px) {
+    .nb-navbar { background: rgba(20, 10, 10, 0.85); }
+    .nb-hero { text-align: left; padding-top: 6rem; }
+}
+
+
+
+.nb-page-hero {
+    background: linear-gradient(120deg, var(--nb-maroon-dark), var(--nb-maroon));
+    color: var(--nb-cream);
+    padding: 9rem 0 3.5rem;
+}
+
+.nb-page-hero h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.nb-page-hero p {
+    color: rgba(245, 239, 230, 0.85);
+    max-width: 620px;
+}
+
+.nb-section {
+    padding: 4rem 0;
+}
+
+.nb-section-alt {
+    background: #faf6ef;
+}
+
+.nb-section-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--nb-maroon-dark);
+    margin-bottom: 0.4rem;
+}
+
+.nb-section-bar {
+    width: 60px;
+    height: 5px;
+    background: var(--nb-gold);
+    border-radius: 4px;
+    margin-bottom: 1.25rem;
+}
+
+.nb-section-lead {
+    color: #5c5350;
+    max-width: 620px;
+    margin-bottom: 2.25rem;
+}
+
+/* Tarjetas de categorías / servicios */
+.nb-cat-card {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    height: 220px;
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    box-shadow: 0 8px 24px rgba(43, 20, 20, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nb-cat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(43, 20, 20, 0.25);
+    color: #fff;
+}
+
+.nb-cat-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+}
+
+.nb-cat-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(30,12,12,0.05) 40%, rgba(30,12,12,0.85) 100%);
+}
+
+.nb-cat-card-label {
+    position: absolute;
+    left: 1.1rem;
+    bottom: 1rem;
+    right: 1.1rem;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+}
+
+.nb-cat-card-label i {
+    color: var(--nb-gold);
+    font-size: 1.3rem;
+}
+
+/* Galería de proyectos */
+.nb-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+}
+
+.nb-filter-btn {
+    border: 1px solid rgba(74, 31, 31, 0.25);
+    background: #fff;
+    color: var(--nb-maroon-dark);
+    padding: 0.45rem 1.1rem;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nb-filter-btn:hover {
+    background: rgba(242, 169, 0, 0.15);
+}
+
+.nb-filter-btn.active {
+    background: var(--nb-maroon-dark);
+    color: var(--nb-cream);
+    border-color: var(--nb-maroon-dark);
+}
+
+.nb-project-card {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(43, 20, 20, 0.1);
+    height: 100%;
+}
+
+.nb-project-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.nb-project-card-body {
+    padding: 1rem 1.1rem 1.2rem;
+}
+
+.nb-project-card-body h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--nb-maroon-dark);
+    margin-bottom: 0.15rem;
+}
+
+.nb-project-card-body small {
+    color: #8a7f7b;
+}
+
+/* Formularios (Cotización / Login) */
+.nb-card-panel {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(43, 20, 20, 0.12);
+    padding: 2.25rem;
+}
+
+.nb-form-label {
+    font-weight: 600;
+    color: var(--nb-maroon-dark);
+    font-size: 0.9rem;
+}
+
+.nb-form-control {
+    border: 1px solid #e4dbcd;
+    background: #faf6ef;
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+}
+
+.nb-form-control:focus {
+    border-color: var(--nb-gold);
+    box-shadow: 0 0 0 0.2rem rgba(242, 169, 0, 0.2);
+    background: #fff;
+}
+
+.nb-dropzone {
+    border: 2px dashed #e4dbcd;
+    border-radius: 10px;
+    background: #faf6ef;
+    padding: 1.5rem;
+    text-align: center;
+    color: #8a7f7b;
+    cursor: pointer;
+}
+
+.nb-dropzone:hover {
+    border-color: var(--nb-gold);
+}
+
+.nb-login-side {
+    background-size: cover;
+    background-position: center;
+    border-radius: 16px 0 0 16px;
+    min-height: 100%;
+}
+
+/* Portal del cliente */
+.nb-portal-shell {
+    display: flex;
+    min-height: 100vh;
+    background: #f2ede3;
+}
+
+.nb-portal-sidebar {
+    width: 240px;
+    background: var(--nb-maroon-dark);
+    color: var(--nb-cream);
+    padding: 1.5rem 1rem;
+    flex-shrink: 0;
+}
+
+.nb-portal-sidebar .nb-portal-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--nb-gold);
+    color: var(--nb-maroon-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin-bottom: 1.75rem;
+}
+
+.nb-portal-nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: rgba(245, 239, 230, 0.8);
+    text-decoration: none;
+    padding: 0.6rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    margin-bottom: 0.2rem;
+}
+
+.nb-portal-nav a:hover {
+    background: rgba(245, 239, 230, 0.08);
+    color: var(--nb-cream);
+}
+
+.nb-portal-nav a.active {
+    background: var(--nb-gold);
+    color: var(--nb-maroon-dark);
+    font-weight: 600;
+}
+
+.nb-portal-main {
+    flex: 1;
+    padding: 2.25rem 2.5rem;
+}
+
+.nb-portal-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(43, 20, 20, 0.08);
+    padding: 1.5rem;
+    height: 100%;
+}
+
+.nb-progress-ring-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.9rem;
+    color: var(--nb-maroon-dark);
+}
+
+@media (max-width: 767px) {
+    .nb-portal-shell { flex-direction: column; }
+    .nb-portal-sidebar { width: 100%; }
+    .nb-login-side { display: none; }
+}

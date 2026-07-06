@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextBuild - Portal del Cliente</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/index.css}" href="../static/css/index.css">
+</head>
+<body>
+
+<!--
+    Demo visual del Portal del Cliente (HU-14 a HU-18: seguimiento de tareas,
+    registro de avances y consulta de pagos). Los datos que se ven aquí son
+    de ejemplo, fijos en esta plantilla, para mostrar cómo se vería la
+    interfaz una vez que existan las entidades Proyecto/Tarea/Pago y el
+    login real (HU-2) esté conectado a esta vista.
+-->
+<div class="nb-portal-shell">
+    <aside class="nb-portal-sidebar">
+        <div class="nb-portal-logo">N</div>
+        <nav class="nb-portal-nav d-flex flex-column">
+            <a href="#"><i class="bi bi-grid"></i> Dashboard</a>
+            <a href="#"><i class="bi bi-kanban"></i> Mis Proyectos</a>
+            <a href="#" class="active"><i class="bi bi-bar-chart-steps"></i> Seguimiento</a>
+            <a href="#"><i class="bi bi-images"></i> Evidencias</a>
+            <a href="#"><i class="bi bi-receipt"></i> Pedidos</a>
+            <a href="#"><i class="bi bi-cash-stack"></i> Pagos</a>
+            <a href="#"><i class="bi bi-person-circle"></i> Perfil</a>
+        </nav>
+        <div class="mt-5 pt-4 border-top border-secondary-subtle">
+            <a th:href="@{/logout}" href="#"><i class="bi bi-box-arrow-left"></i> Cerrar sesión</a>
+        </div>
+    </aside>
+
+    <main class="nb-portal-main">
+
+        <!-- HU-16: Consulta del avance del proyecto -->
+        <p class="text-muted mb-4" th:if="${usuarioNombre != null}">
+            Bienvenido, <strong th:text="${usuarioNombre}">Cliente Demo</strong>
+        </p>
+        <h4 class="mb-3" style="font-family: var(--font-display); color: var(--nb-maroon-dark);">
+            <i class="bi bi-bar-chart-steps"></i> Seguimiento del Proyecto
+        </h4>
+        <div class="row g-4 mb-5">
+            <div class="col-md-7">
+                <div class="nb-portal-card">
+                    <h6 class="text-muted mb-3">Etapas del proyecto</h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="d-flex align-items-center gap-2 mb-3"
+                            th:each="tarea : ${resumen.tareas}">
+                            <i th:if="${tarea.estado.name() == 'COMPLETADA'}" class="bi bi-check-circle-fill text-success"></i>
+                            <i th:if="${tarea.estado.name() == 'EN_PROGRESO'}" class="bi bi-record-circle-fill" style="color: #f2a900;"></i>
+                            <i th:if="${tarea.estado.name() == 'PENDIENTE'}" class="bi bi-circle text-secondary"></i>
+                            <div>
+                                <strong th:text="${tarea.nombre}">Demolición</strong><br>
+                                <small th:if="${tarea.estado.name() == 'COMPLETADA'}" class="text-success">Completado</small>
+                                <small th:if="${tarea.estado.name() == 'EN_PROGRESO'}" style="color:#f2a900;">En progreso</small>
+                                <small th:if="${tarea.estado.name() == 'PENDIENTE'}" class="text-secondary">Pendiente</small>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="nb-portal-card text-center">
+                    <h6 class="text-muted mb-3">Avance general</h6>
+                    <svg width="150" height="150" viewBox="0 0 150 150" class="mb-2">
+                        <circle cx="75" cy="75" r="62" fill="none" stroke="#eee" stroke-width="14"></circle>
+                        <circle cx="75" cy="75" r="62" fill="none" stroke="#3bb273" stroke-width="14"
+                                stroke-linecap="round"
+                                stroke-dasharray="389.6" th:attr="stroke-dashoffset=${389.6 * (100 - resumen.avance) / 100}" stroke-dashoffset="77.9"
+                                transform="rotate(-90 75 75)"></circle>
+                        <text x="75" y="82" text-anchor="middle" font-size="26" font-weight="700" fill="#2b1414"
+                              th:text="${resumen.avance + '%'}">80%</text>
+                    </svg>
+                    <p class="text-muted small mb-3">En progreso</p>
+                    <hr>
+                    <p class="mb-1 text-muted small">Fecha estimada de entrega</p>
+                    <p class="fw-semibold mb-3" th:text="${#temporals.format(resumen.proyecto.fechaEntrega, 'dd/MM/yyyy')}">12 Mayo 2026</p>
+                    <p class="mb-1 text-muted small">Responsable del proyecto</p>
+                    <p class="fw-semibold mb-0">
+                        <span th:text="${resumen.proyecto.responsable}">Alejandro Martínez</span>
+                        <br><small class="text-muted">Director de Proyectos</small>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- HU-18: Consulta de pagos -->
+        <h4 class="mb-3" style="font-family: var(--font-display); color: var(--nb-maroon-dark);">
+            <i class="bi bi-cash-stack"></i> Pagos
+        </h4>
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="nb-portal-card text-center">
+                    <p class="text-muted small mb-1">Total del contrato</p>
+                    <h4 class="mb-0" style="color: var(--nb-maroon-dark);"
+                        th:text="${'$' + #numbers.formatDecimal(resumen.proyecto.totalContrato, 0, 'COMMA', 0, 'POINT')}">$1,562,500</h4>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="nb-portal-card text-center" style="background:#eafaf1;">
+                    <p class="text-muted small mb-1" th:text="${'Pagado (' + resumen.avance + '%)'}">Pagado (80%)</p>
+                    <h4 class="mb-0 text-success"
+                        th:text="${'$' + #numbers.formatDecimal(resumen.pagado, 0, 'COMMA', 0, 'POINT')}">$1,250,000</h4>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="nb-portal-card text-center" style="background:#fdecec;">
+                    <p class="text-muted small mb-1">Pendiente (20%)</p>
+                    <h4 class="mb-0 text-danger"
+                        th:text="${'$' + #numbers.formatDecimal(resumen.pendiente, 0, 'COMMA', 0, 'POINT')}">$312,500</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="nb-portal-card">
+            <h6 class="text-muted mb-3">Historial de pagos</h6>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr class="text-muted small text-uppercase">
+                            <th>Fecha</th>
+                            <th>Concepto</th>
+                            <th>Monto</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="pago : ${resumen.pagos}">
+                            <td th:text="${#temporals.format(pago.fecha, 'dd/MM/yyyy')}">15/07/2025</td>
+                            <td th:text="${pago.concepto}">Anticipo inicial</td>
+                            <td th:text="${'$' + #numbers.formatDecimal(pago.monto, 0, 'COMMA', 0, 'POINT')}">$500,000</td>
+                            <td>
+                                <span th:if="${pago.estado.name() == 'PAGADO'}" class="badge rounded-pill text-bg-success">Pagado</span>
+                                <span th:if="${pago.estado.name() == 'PENDIENTE'}" class="badge rounded-pill text-bg-warning">Pendiente</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

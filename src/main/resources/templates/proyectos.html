@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextBuild - Proyectos</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/index.css}" href="../static/css/index.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top nb-navbar">
+    <div class="container">
+        <a class="navbar-brand nb-brand" th:href="@{/}" href="#">
+            <i class="bi bi-building-fill"></i> NextBuild
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nbNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="nbNav">
+            <ul class="navbar-nav align-items-lg-center gap-lg-4">
+                <li class="nav-item"><a class="nav-link nb-link" th:href="@{/}" href="#">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link nb-link" th:href="@{/nosotros}" href="#">Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link nb-link" th:href="@{/servicios}" href="#">Servicios</a></li>
+                <li class="nav-item"><a class="nav-link nb-link" th:href="@{/proyectos}" href="#">Proyectos</a></li>
+                <li class="nav-item ms-lg-2">
+                    <a class="btn nb-btn-login" th:href="@{/login}" href="#">Iniciar Sesión</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<header class="nb-page-hero">
+    <div class="container">
+        <h1>Proyectos Realizados</h1>
+        <p>Conoce el tipo de trabajos que hacemos y encuentra referencias antes de solicitar tu cotización. La galería está disponible sin necesidad de iniciar sesión.</p>
+    </div>
+</header>
+
+<section class="nb-section">
+    <div class="container">
+
+        <!-- Filtros por categoría (HU-4) -->
+        <div class="nb-filter-tabs">
+            <button type="button" class="nb-filter-btn active" data-filter="todos">Todos</button>
+            <button type="button" class="nb-filter-btn" data-filter="Oficinas">Oficinas</button>
+            <button type="button" class="nb-filter-btn" data-filter="Comercial">Comerciales</button>
+            <button type="button" class="nb-filter-btn" data-filter="Cines">Cines</button>
+            <button type="button" class="nb-filter-btn" data-filter="Residencial">Residenciales</button>
+        </div>
+
+        <div class="row g-4" id="nbGaleria">
+            <div class="col-md-6 col-lg-4 nb-galeria-item" th:each="proyecto : ${proyectos}" th:data-categoria="${proyecto.categoria}">
+                <div class="nb-project-card">
+                    <img th:src="${proyecto.imagenUrl}" alt="" referrerpolicy="no-referrer">
+                    <div class="nb-project-card-body">
+                        <h6 th:text="${proyecto.titulo}">Título del proyecto</h6>
+                        <small th:if="${!#strings.isEmpty(proyecto.ubicacion)}" th:text="${proyecto.ubicacion}">Ubicación</small>
+                        <small th:if="${!#strings.isEmpty(proyecto.anio)}"> · <span th:text="${proyecto.anio}">Año</span></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="button" class="btn nb-btn-outline" style="color: var(--nb-maroon-dark); border-color: rgba(74,31,31,0.35);" id="nbCargarMas">
+                Cargar más proyectos
+            </button>
+        </div>
+    </div>
+</section>
+
+<footer class="text-center py-4" style="background: var(--nb-maroon-dark); color: rgba(245,239,230,0.7);">
+    <small>&copy; 2026 NextBuild. Sistema de Gestión de Remodelaciones.</small>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script th:inline="javascript">
+
+    document.querySelectorAll('.nb-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('.nb-filter-btn').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+
+            var filtro = btn.getAttribute('data-filter');
+            document.querySelectorAll('.nb-galeria-item').forEach(function (item) {
+                var categoria = item.getAttribute('data-categoria');
+                var mostrar = (filtro === 'todos' || categoria === filtro);
+                item.style.display = mostrar ? '' : 'none';
+            });
+        });
+    });
+
+
+    var btnCargarMas = document.getElementById('nbCargarMas');
+    if (btnCargarMas) {
+        btnCargarMas.addEventListener('click', function () {
+            btnCargarMas.textContent = 'No hay más proyectos por ahora';
+            btnCargarMas.disabled = true;
+        });
+    }
+</script>
+</body>
+</html>
