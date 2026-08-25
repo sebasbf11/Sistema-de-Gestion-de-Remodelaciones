@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextBuild - Iniciar Sesión</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/index.css}" href="../static/css/index.css">
+</head>
+<body style="background: var(--nb-cream);">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top nb-navbar">
+    <div class="container">
+        <a class="navbar-brand nb-brand" th:href="@{/}" href="#">
+            <i class="bi bi-building-fill"></i> NextBuild
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nbNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="nbNav">
+            <ul class="navbar-nav align-items-lg-center gap-lg-4">
+                <li class="nav-item"><a class="nav-link nb-link" th:href="@{/}" href="#">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link nb-link" th:href="@{/nosotros}" href="#">Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link nb-link" th:href="@{/servicios}" href="#">Servicios</a></li>
+                <li class="nav-item"><a class="nav-link nb-link" th:href="@{/proyectos}" href="#">Proyectos</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="d-flex align-items-center" style="min-height: 100vh; padding-top: 5rem;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="row g-0 nb-card-panel p-0 overflow-hidden">
+                    <div class="col-md-6 d-none d-md-block nb-login-side"
+                         style="background-image: url('https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&amp;fit=crop&amp;w=800&amp;q=80');">
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-4 p-lg-5">
+                            <div class="d-flex align-items-center gap-2 mb-4">
+                                <i class="bi bi-building-fill fs-3" style="color: var(--nb-gold);"></i>
+                                <span class="fw-bold" style="font-family: var(--font-display); color: var(--nb-maroon-dark);">NEXTBUILD</span>
+                            </div>
+                            <h3 class="mb-1" style="font-family: var(--font-display); color: var(--nb-maroon-dark);">Portal del Cliente</h3>
+                            <p class="text-muted mb-4">Ingresa para consultar el avance de tu proyecto.</p>
+
+                            <!-- HU-2: Inicio de sesión.
+                                 Frontend visual únicamente por ahora; falta conectar con la
+                                 verificación real de credenciales y el manejo de sesión/roles. -->
+                            <form id="formLogin" th:action="@{/login}" action="/login" method="post">
+                                <div class="mb-3">
+                                    <label class="nb-form-label form-label">Correo electrónico</label>
+                                    <input type="email" class="form-control nb-form-control" name="correo" placeholder="correo@gmail.com" required>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="nb-form-label form-label">Contraseña</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control nb-form-control" id="nbPassword" name="password" placeholder="********" required>
+                                        <button class="btn btn-outline-secondary" type="button" id="nbTogglePassword">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="text-end mb-3">
+                                    <a href="#" class="small" style="color: var(--nb-maroon); text-decoration: none;">¿Olvidaste tu contraseña?</a>
+                                </div>
+
+                                <div id="nbLoginError" class="alert alert-danger py-2" th:if="${loginError}">
+                                    Correo o contraseña incorrectos.
+                                </div>
+
+                                <button type="submit" class="btn nb-btn-primary w-100">Ingresar</button>
+                            </form>
+
+                            <p class="text-center text-muted small mt-4 mb-0">
+                                ¿No tienes cuenta? <a th:href="@{/cotizacion}" style="color: var(--nb-maroon);">Solicita una cotización</a> para empezar.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.getElementById('nbTogglePassword').addEventListener('click', function () {
+        var input = document.getElementById('nbPassword');
+        var icon = this.querySelector('i');
+        var isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        icon.className = isHidden ? 'bi bi-eye-slash' : 'bi bi-eye';
+    });
+
+
+    document.getElementById('formLogin').addEventListener('submit', function (e) {
+        return;
+        if (!this.checkValidity()) {
+            this.reportValidity();
+            return;
+        }
+        window.location.href = /*[[@{/portal}]]*/ '/portal';
+    });
+</script>
+</body>
+</html>
